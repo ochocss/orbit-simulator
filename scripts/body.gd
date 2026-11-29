@@ -24,6 +24,11 @@ func _ready():
 
 
 func _physics_process(delta):
+	if velocity.x > 400:
+		velocity.x = 400
+	if velocity.y > 400:
+		velocity.y = 400
+	
 	position.x += velocity.x * Global.time_scale * delta
 	position.y += velocity.y * Global.time_scale * delta
 	
@@ -67,6 +72,7 @@ func collide(body : Node2D):
 	mass = new_mass
 	mass_label.text = Global.scientific_num_display(mass)
 	
+	Global.is_targeting = false
 	Global.remove_body_from_menu.emit(body.index)
 	Global.update_mass.emit(self)
 	body.queue_free()
