@@ -19,6 +19,7 @@ func set_body_position(pos : Vector2):
 
 func _on_submit_button_pressed():
 	var body = body_preload.instantiate()
+	body.index = Global.body_count
 	body.color = color_picker.color
 	body.mass = mass.value * pow(10, exponent.value)
 	body.raw_mass_value = mass.value
@@ -26,6 +27,7 @@ func _on_submit_button_pressed():
 	body.radius = radius_number.value
 	body.position = body_position
 	body.velocity = Vector2(x_velocity.value, y_velocity.value)
+	
 	Global.time_scale_changed.emit(1)
 	Global.body_created.emit(body)
 	queue_free()

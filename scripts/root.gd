@@ -12,7 +12,7 @@ func _ready():
 
 func _process(_delta):
 	var speed = 15*(1/camera_2d.zoom.x)
-	var zoom = 1.2
+	var zoom = 1.1
 	
 	if Input.is_action_pressed("speed_up"):
 		speed *= 1.8
@@ -37,3 +37,5 @@ func _process(_delta):
 
 func new_body(body : Node2D):
 	add_child(body)
+	ui.add_body_to_menu(body)
+	Global.body_count += 1

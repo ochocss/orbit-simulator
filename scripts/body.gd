@@ -4,13 +4,14 @@ extends Node2D
 @onready var collision_shape_2d = $Area2D/CollisionShape2D
 @onready var mass_label = $Control/MassLabel
 
+@export var index : int = 0
 @export var color : Color = Color(1.0, 1.0, 1.0, 1.0)
 @export var mass : float = 5 * pow(10, 10)
 @export var raw_mass_value : float = 5
 @export var raw_mass_exponent : int = 10
 @export var radius : int = 5
 @export var velocity := Vector2(0.0, 0.0)
-var aceleration := Vector2(0.0, 0.0)
+@export var acceleration := Vector2(0.0, 0.0)
 
 
 func _ready():
@@ -26,8 +27,8 @@ func _physics_process(_delta):
 	position.x += velocity.x * 1 * Global.time_scale
 	position.y += velocity.y * 1 * Global.time_scale
 	
-	velocity.x += aceleration.x * 1 * Global.time_scale
-	velocity.y += aceleration.y * 1 * Global.time_scale
+	velocity.x += acceleration.x * 1 * Global.time_scale
+	velocity.y += acceleration.y * 1 * Global.time_scale
 	
 	var resultant_force : Vector2
 	
@@ -43,8 +44,8 @@ func _physics_process(_delta):
 		resultant_force.x += fg * angle.x
 		resultant_force.y += fg * angle.y
 	
-	aceleration.x = resultant_force.x / mass
-	aceleration.y = resultant_force.y / mass
+	acceleration.x = resultant_force.x / mass
+	acceleration.y = resultant_force.y / mass
 
 
 func _on_area_2d_area_entered(area):
@@ -66,4 +67,6 @@ func collide(body : Node2D):
 	mass = new_mass
 	mass_label.text = Global.scientific_num_display(mass)
 	
+	Global.remove_body.emit(body.index)
+	Global.update_mass.emit(self)
 	body.queue_free()

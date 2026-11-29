@@ -1,13 +1,23 @@
-extends Control
+extends Panel
 
-@onready var index_label = $IndexLabel
-@onready var velocity_label = $VBoxContainer/VelocityLabel
-@onready var aceleration_label = $VBoxContainer/AcelerationLabel
+@export var index : int = 0
+@export var velocity : Vector2 = Vector2(0, 0)
+@export var acceleration : Vector2 = Vector2(0, 0)
+@export var mass_value : float = 1.0
+@export var mass_exponent : int = 10
+
+@onready var velocity_label = $MarginContainer/HContainer/TextVContainer/VelocityLabel
+@onready var acceleration_label = $MarginContainer/HContainer/TextVContainer/AccelerationLabel
+@onready var mass_label = $MarginContainer/HContainer/TextVContainer/MassLabel
+@onready var index_label = $MarginContainer/HContainer/IndexLabel
 
 
-func set_texts(velocity : Vector2 = Vector2(0.00, 0.00), aceleration : Vector2 = Vector2(0.00, 0.00)):
-	velocity_label.text = "Velocity = (" + str(snappedf(velocity.x, 0.001)) + ", " + str(snappedf(velocity.y, 0.001)) + ")"
-	aceleration_label.text = "Aceleration (" + str(snappedf(aceleration.x, 0.001)) + ", " + str(snappedf(aceleration.y, 0.001)) + ")"
+func _ready():
+	index_label.text = str(index)
+	set_texts()
 
-func set_body_index(i : int = 0):
-	index_label.text = str(i)
+
+func set_texts():
+	velocity_label.text = "Velocity: (" + str(snappedf(velocity.x, 0.001)) + ", " + str(snappedf(velocity.y, 0.001)) + ")"
+	acceleration_label.text = "Acceleration: (" + str(snappedf(acceleration.x, 0.001)) + ", " + str(snappedf(acceleration.y, 0.001)) + ")"
+	mass_label.text = "Mass: " + str(mass_value) + "e" + str(mass_exponent)

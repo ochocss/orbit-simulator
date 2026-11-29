@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://c0r3ynlydvgn5"]
+
+[ext_resource type="Script" uid="uid://c13dp0cok1osy" path="res://scripts/ui.gd" id="1_3848g"]
+[ext_resource type="PackedScene" uid="uid://52avicot6tjf" path="res://scenes/body_labels.tscn" id="2_x4jx1"]
+
+[node name="UI" type="CanvasLayer" unique_id=104008712]
+script = ExtResource("1_3848g")
+
+[node name="InfoContainer" type="ScrollContainer" parent="." unique_id=2001091509]
+custom_minimum_size = Vector2(360, 0)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -373.0
+offset_bottom = 592.0
+grow_horizontal = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="InfoContainer" unique_id=1989367353]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BodyLabels" parent="InfoContainer/VBoxContainer" unique_id=813462352 instance=ExtResource("2_x4jx1")]
+layout_mode = 2
+
+[node name="BodyLabels2" parent="InfoContainer/VBoxContainer" unique_id=1716922461 instance=ExtResource("2_x4jx1")]
+layout_mode = 2
+
+[node name="SliderContainer" type="VBoxContainer" parent="." unique_id=1037705385]
+anchors_preset = -1
+anchor_left = 0.987
+anchor_top = 0.978
+anchor_right = 0.987
+anchor_bottom = 0.978
+offset_left = -350.2
+offset_top = -65.2
+offset_right = 0.799927
+offset_bottom = -0.200012
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SliderContainer" unique_id=2067036800]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Label" type="Label" parent="SliderContainer/HBoxContainer" unique_id=2131689695]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Time Scale:"
+
+[node name="Control" type="Control" parent="SliderContainer/HBoxContainer" unique_id=135885126]
+custom_minimum_size = Vector2(15, 0)
+layout_mode = 2
+
+[node name="SpinBox" type="SpinBox" parent="SliderContainer/HBoxContainer" unique_id=1412890770]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+max_value = 12.0
+step = 0.1
+value = 1.0
+alignment = 1
+
+[node name="Control" type="Control" parent="SliderContainer" unique_id=4233525]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="SliderContainer" unique_id=1910233031]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+max_value = 12.0
+step = 0.1
+value = 1.0
+
+[connection signal="value_changed" from="SliderContainer/HBoxContainer/SpinBox" to="." method="_on_spin_box_value_changed"]
+[connection signal="value_changed" from="SliderContainer/HSlider" to="." method="_on_h_slider_value_changed"]

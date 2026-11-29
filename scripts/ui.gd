@@ -1,6 +1,7 @@
 extends CanvasLayer
 
-@onready var info_container = $InfoContainer
+@onready var body_labels_container = $InfoContainer/VBoxContainer
+
 @onready var spin_box = $SliderContainer/HBoxContainer/SpinBox
 @onready var h_slider = $SliderContainer/HSlider
 
@@ -9,10 +10,14 @@ extends CanvasLayer
 
 @onready var camera : Camera2D = get_parent().get_node("Camera2D")
 
+@onready var count : int = 1
 var body_creator : Control
+
 
 func _ready():
 	Global.time_scale_changed.connect(_on_h_slider_value_changed)
+	Global.remove_body.connect(remove_body_from_menu)
+	Global.update_mass.connect(update_mass)
 
 
 func _input(event : InputEvent):
@@ -29,9 +34,8 @@ func _input(event : InputEvent):
 				var pos = camera.get_global_mouse_position()
 				if (pos.x > body.position.x - body.radius && pos.x < body.position.x + body.radius && 
 					pos.y > body.position.y - body.radius && pos.y < body.position.y + body.radius):
-					print("Deleting..")
+					remove_body_from_menu(body.index)
 					body.queue_free()
-					# remove body from list
 		return
 	
 	if event.is_action_pressed("enter"):
@@ -44,6 +48,53 @@ func _input(event : InputEvent):
 			event.position.y < body_creator.position.y || event.position.y > body_creator.position.y + body_creator.size.y):
 			Global.time_scale = 1
 			body_creator.queue_free()
+
+
+func _process(_delta):
+	# this just works because the group stores nodes the same order as the container
+	for i in get_tree().get_nodes_in_group("Bodies").size():
+		var body_label = body_labels_container.get_child(i)
+		var body = get_tree().get_nodes_in_group("Bodies").get(i)
+		
+		body_label.velocity = body.velocity
+		body_label.acceleration = body.acceleration
+		body_label.set_texts()
+
+
+func add_body_to_menu(body : Node2D):
+	var new_body_label = body_labels_preload.instantiate()
+	new_body_label.index = count
+	new_body_label.velocity = body.velocity
+	new_body_label.acceleration = body.acceleration
+	new_body_label.mass_value = body.raw_mass_value
+	new_body_label.mass_exponent = body.raw_mass_exponent
+	
+	body_labels_container.add_child(new_body_label)
+	count += 1
+	# DEBUG 
+	# CHECKING IF NODE GROUP STILL KEEPS THE SAME ORDER AS THE CONTAINER:
+	#print(" --- ")
+	#print(" - Body: ")
+	#for bodyy in body_labels_container.get_children():
+	#	print(bodyy.index)
+	#print(" - \n - Labels")
+	#for label in get_tree().get_nodes_in_group("Bodies"):
+	#	print(label.index)
+	#print("")
+	#print("")
+
+
+func remove_body_from_menu(index : int):
+	for label in body_labels_container.get_children():
+		if label.index == index:
+			label.queue_free()
+
+
+func update_mass(body : Node2D):
+	for label in body_labels_container.get_children():
+		if label.index == body.index:
+			label.mass_value = body.raw_mass_value
+			label.mass_exponent = body.raw_mass_exponent
 
 
 func instantiate_body_creator(mouse_position : Vector2):
