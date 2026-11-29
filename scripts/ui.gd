@@ -12,12 +12,14 @@ extends CanvasLayer
 
 @onready var count : int = 1
 var body_creator : Control
+var targeted_body : Node2D
 
 
 func _ready():
 	Global.time_scale_changed.connect(_on_h_slider_value_changed)
-	Global.remove_body.connect(remove_body_from_menu)
+	Global.remove_body_from_menu.connect(remove_body_from_menu)
 	Global.update_mass.connect(update_mass)
+	Global.change_camera_pos.connect(reposition_camera)
 
 
 func _input(event : InputEvent):
@@ -41,6 +43,7 @@ func _input(event : InputEvent):
 	if event.is_action_pressed("enter"):
 		body_creator._on_submit_button_pressed()
 	if event.is_action_pressed("esc"):
+		Global.is_targeting = false
 		Global.time_scale = 1
 		body_creator.queue_free()
 	if event.is_action_pressed("left_click"):
@@ -50,7 +53,7 @@ func _input(event : InputEvent):
 			body_creator.queue_free()
 
 
-func _process(_delta):
+func _process(_delta):	
 	# this just works because the group stores nodes the same order as the container
 	for i in get_tree().get_nodes_in_group("Bodies").size():
 		var body_label = body_labels_container.get_child(i)
@@ -59,6 +62,18 @@ func _process(_delta):
 		body_label.velocity = body.velocity
 		body_label.acceleration = body.acceleration
 		body_label.set_texts()
+
+
+func _physics_process(_delta):
+	if Global.is_targeting && targeted_body != null:
+		camera.position = targeted_body.position
+
+
+func reposition_camera(index : int):
+	for body in get_tree().get_nodes_in_group("Bodies"):
+		if body.index == index:
+			targeted_body = body
+			Global.is_targeting = true
 
 
 func add_body_to_menu(body : Node2D):

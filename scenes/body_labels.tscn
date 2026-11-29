@@ -135,3 +135,7 @@ size_flags_horizontal = 0
 size_flags_vertical = 6
 theme_override_font_sizes/font_size = 20
 text = "Aceleration: "
+
+[connection signal="pressed" from="MarginContainer/HContainer/ButtonsVBox/AddButton" to="." method="_on_add_button_pressed"]
+[connection signal="pressed" from="MarginContainer/HContainer/ButtonsVBox/FindButton" to="." method="_on_find_button_pressed"]
+[connection signal="pressed" from="MarginContainer/HContainer/ButtonsVBox/DeleteButton" to="." method="_on_delete_button_pressed"]

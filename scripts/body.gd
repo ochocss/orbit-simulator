@@ -67,6 +67,6 @@ func collide(body : Node2D):
 	mass = new_mass
 	mass_label.text = Global.scientific_num_display(mass)
 	
-	Global.remove_body.emit(body.index)
+	Global.remove_body_from_menu.emit(body.index)
 	Global.update_mass.emit(self)
 	body.queue_free()

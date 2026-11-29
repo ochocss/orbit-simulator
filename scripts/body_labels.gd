@@ -21,3 +21,18 @@ func set_texts():
 	velocity_label.text = "Velocity: (" + str(snappedf(velocity.x, 0.001)) + ", " + str(snappedf(velocity.y, 0.001)) + ")"
 	acceleration_label.text = "Acceleration: (" + str(snappedf(acceleration.x, 0.001)) + ", " + str(snappedf(acceleration.y, 0.001)) + ")"
 	mass_label.text = "Mass: " + str(mass_value) + "e" + str(mass_exponent)
+
+
+func _on_add_button_pressed():
+	pass # Replace with function body.
+
+
+func _on_find_button_pressed():
+	Global.change_camera_pos.emit(index)
+
+
+func _on_delete_button_pressed():
+	for body in get_tree().get_nodes_in_group("Bodies"):
+		if body.index == index:
+			body.queue_free()
+			queue_free()

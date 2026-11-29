@@ -26,12 +26,16 @@ func _process(_delta):
 		camera_2d.zoom.y /= zoom
 	
 	if Input.is_action_pressed("up"):
+		Global.is_targeting = false
 		camera_2d.position.y -= speed
 	if Input.is_action_pressed("down"):
+		Global.is_targeting = false
 		camera_2d.position.y += speed
 	if Input.is_action_pressed("left"):
+		Global.is_targeting = false
 		camera_2d.position.x -= speed
 	if Input.is_action_pressed("right"):
+		Global.is_targeting = false
 		camera_2d.position.x += speed
 
 
