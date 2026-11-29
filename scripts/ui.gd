@@ -139,3 +139,14 @@ func _on_spin_box_value_changed(value):
 
 func _on_h_slider_value_changed(value):
 	spin_box.value = value
+
+
+func _on_pause_button_pressed():
+	Global.time_scale = 0.0
+	_on_h_slider_value_changed(0.0)
+
+
+func _on_play_button_pressed():
+	if Global.time_scale == 0.0:
+		Global.time_scale = 1.0
+		_on_h_slider_value_changed(1.0)

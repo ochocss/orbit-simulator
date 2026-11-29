@@ -1,6 +1,29 @@
 [gd_scene format=3 uid="uid://c0r3ynlydvgn5"]
 
 [ext_resource type="Script" uid="uid://c13dp0cok1osy" path="res://scripts/ui.gd" id="1_3848g"]
+[ext_resource type="Texture2D" uid="uid://bsulp4ytxw6kn" path="res://assets/icons/play.svg" id="2_x4jx1"]
+[ext_resource type="Texture2D" uid="uid://dknclv8mgq3ck" path="res://assets/icons/pause.svg" id="2_yev5y"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yev5y"]
+bg_color = Color(0.6972042, 0.7163352, 0.72270304, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gdt2y"]
+bg_color = Color(0.53261024, 0.553364, 0.561657, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wm3ai"]
+bg_color = Color(0.8352941, 0.84705883, 0.8509804, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [node name="UI" type="CanvasLayer" unique_id=104008712]
 script = ExtResource("1_3848g")
@@ -38,15 +61,42 @@ grow_vertical = 0
 [node name="HBoxContainer" type="HBoxContainer" parent="SliderContainer" unique_id=2067036800]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_constants/separation = 5
 alignment = 1
+
+[node name="PauseButton" type="Button" parent="SliderContainer/HBoxContainer" unique_id=1214166373]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_styles/normal = SubResource("StyleBoxFlat_yev5y")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gdt2y")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wm3ai")
+icon = ExtResource("2_yev5y")
+icon_alignment = 1
+expand_icon = true
+
+[node name="PlayButton" type="Button" parent="SliderContainer/HBoxContainer" unique_id=566591301]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_styles/normal = SubResource("StyleBoxFlat_yev5y")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gdt2y")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wm3ai")
+icon = ExtResource("2_x4jx1")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Control" type="Control" parent="SliderContainer/HBoxContainer" unique_id=334199025]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
 
 [node name="Label" type="Label" parent="SliderContainer/HBoxContainer" unique_id=2131689695]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Time Scale:"
 
-[node name="Control" type="Control" parent="SliderContainer/HBoxContainer" unique_id=135885126]
-custom_minimum_size = Vector2(15, 0)
+[node name="Control2" type="Control" parent="SliderContainer/HBoxContainer" unique_id=975739841]
+custom_minimum_size = Vector2(5, 0)
 layout_mode = 2
 
 [node name="SpinBox" type="SpinBox" parent="SliderContainer/HBoxContainer" unique_id=1412890770]
@@ -68,5 +118,7 @@ max_value = 12.0
 step = 0.1
 value = 1.0
 
+[connection signal="pressed" from="SliderContainer/HBoxContainer/PauseButton" to="." method="_on_pause_button_pressed"]
+[connection signal="pressed" from="SliderContainer/HBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="value_changed" from="SliderContainer/HBoxContainer/SpinBox" to="." method="_on_spin_box_value_changed"]
 [connection signal="value_changed" from="SliderContainer/HSlider" to="." method="_on_h_slider_value_changed"]
