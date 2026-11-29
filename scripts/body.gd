@@ -23,12 +23,12 @@ func _ready():
 	Global.scientific_num_display(mass)
 
 
-func _physics_process(_delta):
-	position.x += velocity.x * 1 * Global.time_scale
-	position.y += velocity.y * 1 * Global.time_scale
+func _physics_process(delta):
+	position.x += velocity.x * Global.time_scale * delta
+	position.y += velocity.y * Global.time_scale * delta
 	
-	velocity.x += acceleration.x * 1 * Global.time_scale
-	velocity.y += acceleration.y * 1 * Global.time_scale
+	velocity.x += acceleration.x * Global.time_scale
+	velocity.y += acceleration.y * Global.time_scale
 	
 	var resultant_force : Vector2
 	
