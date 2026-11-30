@@ -74,5 +74,5 @@ func collide(body : Node2D):
 	
 	Global.is_targeting = false
 	Global.remove_body_from_menu.emit(body.index)
-	Global.update_mass.emit(self)
+	Global.update_mass.emit(index, mass)
 	body.queue_free()

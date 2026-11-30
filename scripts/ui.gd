@@ -105,11 +105,11 @@ func remove_body_from_menu(index : int):
 			label.queue_free()
 
 
-func update_mass(body : Node2D):
+func update_mass(index : int, mass : float):
 	for label in body_labels_container.get_children():
-		if label.index == body.index:
-			label.mass_value = body.raw_mass_value
-			label.mass_exponent = body.raw_mass_exponent
+		print(label)
+		if label.index == index:
+			label.set_mass("Mass: " + Global.scientific_num_display(mass))
 
 
 func instantiate_body_creator(mouse_position : Vector2):

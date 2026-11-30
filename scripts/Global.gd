@@ -2,7 +2,7 @@ extends Node
 
 @warning_ignore("unused_signal") signal body_created(body : Node2D)
 @warning_ignore("unused_signal") signal remove_body_from_menu(index : int)
-@warning_ignore("unused_signal") signal update_mass(body : Node2D)
+@warning_ignore("unused_signal") signal update_mass(index : float, mass : float)
 
 @warning_ignore("unused_signal") signal time_scale_changed(value : float)
 
