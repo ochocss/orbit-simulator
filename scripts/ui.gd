@@ -27,9 +27,10 @@ func _input(event : InputEvent):
 		instantiate_body_creator(event.position)
 	if event.is_action_pressed("pause"):
 		if h_slider.value == 0:
-			_on_h_slider_value_changed(1)
+			Global.time_scale = Global.old_time_scale
+			h_slider.value = Global.old_time_scale
 		else:
-			_on_h_slider_value_changed(0)
+			h_slider.value = 0
 	if body_creator == null:
 		if event.is_action_pressed("left_click"):
 			for body : Node2D in get_tree().get_nodes_in_group("Bodies"):
@@ -47,21 +48,12 @@ func _input(event : InputEvent):
 		Global.time_scale = 1
 		body_creator.queue_free()
 	if event.is_action_pressed("left_click"):
-		if (event.position.x < body_creator.position.x || event.position.x > body_creator.position.x + body_creator.size.x || 
-			event.position.y < body_creator.position.y || event.position.y > body_creator.position.y + body_creator.size.y):
-			Global.time_scale = 1
-			body_creator.queue_free()
-
-
-func _process(_delta):	
-	# this just works because the group stores nodes the same order as the container
-	for i in get_tree().get_nodes_in_group("Bodies").size():
-		var body_label = body_labels_container.get_child(i)
-		var body = get_tree().get_nodes_in_group("Bodies").get(i)
-		
-		body_label.velocity = body.velocity
-		body_label.acceleration = body.acceleration
-		body_label.set_texts()
+		if body_creator != null:
+			if (event.position.x < body_creator.position.x || event.position.x > body_creator.position.x + body_creator.size.x || 
+				event.position.y < body_creator.position.y || event.position.y > body_creator.position.y + body_creator.size.y):
+				Global.time_scale = Global.old_time_scale
+				h_slider.value = Global.time_scale
+				body_creator.queue_free()
 
 
 func _physics_process(_delta):
@@ -69,11 +61,9 @@ func _physics_process(_delta):
 		camera.position = targeted_body.position
 
 
-func reposition_camera(index : int):
-	for body in get_tree().get_nodes_in_group("Bodies"):
-		if body.index == index:
-			targeted_body = body
-			Global.is_targeting = true
+func reposition_camera(body : Node2D):
+	targeted_body = body
+	Global.is_targeting = true
 
 
 func add_body_to_menu(body : Node2D):
@@ -118,7 +108,6 @@ func instantiate_body_creator(mouse_position : Vector2):
 	
 	h_slider.value = 0
 	
-	
 	body_creator = body_creator_preload.instantiate()
 	add_child(body_creator)
 	
@@ -135,6 +124,8 @@ func _on_spin_box_value_changed(value):
 	h_slider.value = value
 	
 	Global.time_scale = value
+	if Global.time_scale != 0.0:
+		Global.old_time_scale = Global.time_scale
 
 
 func _on_h_slider_value_changed(value):
@@ -142,11 +133,16 @@ func _on_h_slider_value_changed(value):
 
 
 func _on_pause_button_pressed():
-	Global.time_scale = 0.0
-	_on_h_slider_value_changed(0.0)
+	if Global.time_scale == 0.0:
+		return
+	
+	Global.old_time_scale = Global.time_scale
+	h_slider.value = 0.0
 
 
 func _on_play_button_pressed():
-	if Global.time_scale == 0.0:
-		Global.time_scale = 1.0
-		_on_h_slider_value_changed(1.0)
+	if Global.time_scale != 0.0:
+		return
+	
+	Global.time_scale = Global.old_time_scale
+	h_slider.value = Global.time_scale

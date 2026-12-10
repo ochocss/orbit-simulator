@@ -12,6 +12,7 @@ extends Node
 
 const GRAVITATIONAL_CONST : float = 6.6743 * pow(10, -11)
 var time_scale : float = 1.0
+var old_time_scale : float = 1.0
 var body_count : int = 1
 var is_targeting : bool = false
 

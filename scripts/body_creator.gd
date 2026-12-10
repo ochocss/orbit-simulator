@@ -28,6 +28,6 @@ func _on_submit_button_pressed():
 	body.position = body_position
 	body.velocity = Vector2(x_velocity.value, y_velocity.value)
 	
-	Global.time_scale_changed.emit(1)
+	Global.time_scale_changed.emit(Global.old_time_scale)
 	Global.body_created.emit(body)
 	queue_free()
