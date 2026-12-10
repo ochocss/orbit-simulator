@@ -1,10 +1,6 @@
 extends Panel
 
-@export var index : int = 0
-@export var velocity : Vector2 = Vector2(0, 0)
-@export var acceleration : Vector2 = Vector2(0, 0)
-@export var mass_value : float = 1.0
-@export var mass_exponent : int = 10
+@export var body : Node2D
 
 @onready var velocity_label = $MarginContainer/HContainer/TextVContainer/VelocityLabel
 @onready var acceleration_label = $MarginContainer/HContainer/TextVContainer/AccelerationLabel
@@ -13,14 +9,15 @@ extends Panel
 
 
 func _ready():
-	index_label.text = str(index)
-	set_texts()
-	mass_label.text = "Mass: " + str(mass_value) + "e" + str(mass_exponent)
+	body.label = self
+	index_label.text = str(body.index)
+	mass_label.text = "Mass: " + str(body.raw_mass_value) + "e" + str(body.raw_mass_exponent)
+	_process(0)
 
 
-func set_texts():
-	velocity_label.text = "Velocity: (" + str(snappedf(velocity.x, 0.001)) + ", " + str(snappedf(velocity.y, 0.001)) + ")"
-	acceleration_label.text = "Acceleration: (" + str(snappedf(acceleration.x, 0.001)) + ", " + str(snappedf(acceleration.y, 0.001)) + ")"
+func _process(_delta: float) -> void:
+	velocity_label.text = "Velocity: (" + str(snappedf(body.velocity.x, 0.001)) + ", " + str(snappedf(body.velocity.y, 0.001)) + ")"
+	acceleration_label.text = "Acceleration: (" + str(snappedf(body.acceleration.x, 0.001)) + ", " + str(snappedf(body.acceleration.y, 0.001)) + ")"
 
 
 func set_mass(text : String):
@@ -28,15 +25,13 @@ func set_mass(text : String):
 
 
 func _on_add_button_pressed():
-	pass # Replace with function body.
+	Global.create_orbiter.emit(body)
 
 
 func _on_find_button_pressed():
-	Global.change_camera_pos.emit(index)
+	Global.change_camera_pos.emit(body)
 
 
 func _on_delete_button_pressed():
-	for body in get_tree().get_nodes_in_group("Bodies"):
-		if body.index == index:
-			body.queue_free()
-			queue_free()
+	body.queue_free()
+	queue_free()

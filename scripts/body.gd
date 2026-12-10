@@ -12,6 +12,7 @@ extends Node2D
 @export var radius : int = 5
 @export var velocity := Vector2(0.0, 0.0)
 @export var acceleration := Vector2(0.0, 0.0)
+@export var label : Panel
 
 
 func _ready():
@@ -20,7 +21,6 @@ func _ready():
 	collision_shape_2d.set("shape.radius", radius)
 	
 	mass_label.text = str(raw_mass_value) + "e" + str(raw_mass_exponent)
-	Global.scientific_num_display(mass)
 
 
 func _physics_process(delta):
@@ -71,8 +71,9 @@ func collide(body : Node2D):
 	
 	mass = new_mass
 	mass_label.text = Global.scientific_num_display(mass)
+	label.set_mass("Mass: " + mass_label.text)
 	
 	Global.is_targeting = false
-	Global.remove_body_from_menu.emit(body.index)
-	Global.update_mass.emit(index, mass)
+	
+	body.label.queue_free()
 	body.queue_free()

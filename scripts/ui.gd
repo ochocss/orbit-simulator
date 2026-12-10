@@ -37,7 +37,7 @@ func _input(event : InputEvent):
 				var pos = camera.get_global_mouse_position()
 				if (pos.x > body.position.x - body.radius && pos.x < body.position.x + body.radius && 
 					pos.y > body.position.y - body.radius && pos.y < body.position.y + body.radius):
-					remove_body_from_menu(body.index)
+					body.label.queue_free()
 					body.queue_free()
 		return
 	
@@ -68,11 +68,7 @@ func reposition_camera(body : Node2D):
 
 func add_body_to_menu(body : Node2D):
 	var new_body_label = body_labels_preload.instantiate()
-	new_body_label.index = count
-	new_body_label.velocity = body.velocity
-	new_body_label.acceleration = body.acceleration
-	new_body_label.mass_value = body.raw_mass_value
-	new_body_label.mass_exponent = body.raw_mass_exponent
+	new_body_label.body = body
 	
 	body_labels_container.add_child(new_body_label)
 	count += 1
@@ -87,19 +83,6 @@ func add_body_to_menu(body : Node2D):
 	#	print(label.index)
 	#print("")
 	#print("")
-
-
-func remove_body_from_menu(index : int):
-	for label in body_labels_container.get_children():
-		if label.index == index:
-			label.queue_free()
-
-
-func update_mass(index : int, mass : float):
-	for label in body_labels_container.get_children():
-		print(label)
-		if label.index == index:
-			label.set_mass("Mass: " + Global.scientific_num_display(mass))
 
 
 func instantiate_body_creator(mouse_position : Vector2):
