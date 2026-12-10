@@ -45,7 +45,8 @@ func _input(event : InputEvent):
 		body_creator._on_submit_button_pressed()
 	if event.is_action_pressed("esc"):
 		Global.is_targeting = false
-		Global.time_scale = 1
+		Global.time_scale = Global.old_time_scale
+		h_slider.value = Global.time_scale
 		body_creator.queue_free()
 	if event.is_action_pressed("left_click"):
 		if body_creator != null:
