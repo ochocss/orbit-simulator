@@ -33,9 +33,6 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5kj17"]
-load_path = "res://.godot/imported/add.svg-41b75c2433c3578ecd06c84a63422ee1.ctex"
-
 [node name="BodyLabels" type="Panel" unique_id=813462352]
 custom_minimum_size = Vector2(400, 120)
 anchors_preset = 1
@@ -77,7 +74,6 @@ theme_override_icons/icon = ExtResource("2_e71xd")
 theme_override_styles/normal = SubResource("StyleBoxFlat_kpqv7")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_e71xd")
 theme_override_styles/hover = SubResource("StyleBoxFlat_tx87c")
-icon = SubResource("CompressedTexture2D_5kj17")
 icon_alignment = 1
 expand_icon = true
 
