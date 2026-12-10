@@ -13,6 +13,10 @@ var body_position := Vector2(0.0, 0.0)
 var velocity := Vector2(0.0, 0.0)
 
 
+func _ready() -> void:
+	color_picker.color = Color(randf(), randf(), randf())
+
+
 func set_body_position(pos : Vector2):
 	body_position = pos
 
